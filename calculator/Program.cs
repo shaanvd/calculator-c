@@ -25,9 +25,28 @@ namespace calculator
             {
                 Console.WriteLine("Invalid selection. Please choose a valid option (1-6).");
             }
+            else if (choice == "6")
+            {
+                Console.WriteLine("Exiting calculator...");
+            }
             else
             {
-                Console.WriteLine($"You selected option {choice}.");
+                double num1;
+                double num2;
+
+                Console.Write("Enter first number: ");
+                while (!double.TryParse(Console.ReadLine(), out num1))
+                {
+                    Console.WriteLine("Invalid input. Please enter a valid number.");
+                    Console.Write("Enter first number: ");
+                }
+                Console.Write("Enter second number: ");
+                while (!double.TryParse(Console.ReadLine(), out num2))
+                {
+                    Console.WriteLine("Invalid input. Please enter a valid number.");
+                    Console.Write("Enter second number: ");
+                }
+                Console.WriteLine($"Numbers accepted: {num1} and {num2}");
             }
 
         }
