@@ -9,7 +9,7 @@ namespace ConsoleCalculator
         static void Main(string[] args)
         {
             int calculationCount = 0; //calc counter
-            List history = new List(); //history list
+            List<string> history = new List<string>(); //history list
 
             //Menu
             Console.WriteLine("================================");
