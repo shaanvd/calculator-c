@@ -53,10 +53,24 @@ namespace ConsoleCalculator
                         Console.WriteLine($"{num1} * {num2} = {num1 * num2}");
                         break;
                     case "4":
-                        Console.WriteLine($"{num1} / {num2} = {num1 / num2}");
+                        if (num2 == 0)
+                        {
+                            Console.WriteLine("Error. Cannot divide by zero.");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"{num1} / {num2} = {num1 / num2}");
+                        }
                         break;
                     case "5":
-                        Console.WriteLine($"{num1} % {num2} = {num1 % num2}");
+                        if (num2 == 0)
+                        {
+                            Console.WriteLine("Error. Cannot perform modulus by zero");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"{num1} % {num2} = {num1 % num2}");
+                        }
                         break;
                 }
             }
