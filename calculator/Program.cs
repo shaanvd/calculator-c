@@ -1,5 +1,6 @@
 ﻿using System;
-using System.Collections.Generic; // Required for List<string>
+using System.Collections;
+using System.Collections.Generic; // Required for List
 
 namespace ConsoleCalculator
 {
@@ -8,7 +9,7 @@ namespace ConsoleCalculator
         static void Main(string[] args)
         {
             int calculationCount = 0; //calc counter
-            List<string> history = new List<string>(); //history list
+            List history = new List(); //history list
 
             //Menu
             Console.WriteLine("================================");
@@ -29,9 +30,26 @@ namespace ConsoleCalculator
                 Console.Write("Select an option: ");
                 string choice = Console.ReadLine() ?? "";
 
+                string operationName = choice switch
+                {
+                    "1" => "Addition",
+                    "2" => "Subtraction",
+                    "3" => "Multiplication",
+                    "4" => "Division",
+                    "5" => "Modulus",
+                    "6" => "Power",
+                    "7" => "Square Root",
+                    "8" => "Percentage",
+                    "9" => "Calculation History",
+                    "10" => "Exit",
+                    _ => "Unknown"
+                };
+
                 //choice validation
                 if (choice == "1" || choice == "2" || choice == "3" || choice == "4" || choice == "5" || choice == "6" || choice == "7" || choice == "8")
                 {
+                    Console.WriteLine($"\n--- Starting {operationName} ---"); //shows operation
+
                     double num1;
                     double num2 = 0; //0 for sqrt
 
@@ -55,7 +73,7 @@ namespace ConsoleCalculator
 
                     Console.WriteLine("================================");
 
-                    // Variable to hold the final equation string
+                    //final eq string
                     string result = "";
 
                     //math function
@@ -101,7 +119,7 @@ namespace ConsoleCalculator
                             break;
                     }
 
-                    //if successful put in history
+                    //if successful add to history
                     if (result != "")
                     {
                         Console.WriteLine(result);
@@ -111,7 +129,7 @@ namespace ConsoleCalculator
                 }
                 else if (choice == "9") //history
                 {
-                    Console.WriteLine("\n--- Calculation History ---");
+                    Console.WriteLine($"\n--- {operationName} ---"); // shows operation
 
                     if (history.Count == 0)
                     {
