@@ -18,7 +18,18 @@ namespace calculator
             Console.WriteLine("6. Exit");
             Console.WriteLine("");
             Console.Write("Select an option: ");
-         
+
+            string choice = Console.ReadLine() ?? "";
+
+            if (choice != "1" && choice != "2" && choice != "3" && choice != "4" && choice != "5" && choice != "6")
+            {
+                Console.WriteLine("Invalid selection. Please choose a valid option (1-6).");
+            }
+            else
+            {
+                Console.WriteLine($"You selected option {choice}.");
+            }
+
         }
     }
 }
