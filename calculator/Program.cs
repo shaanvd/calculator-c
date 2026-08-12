@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic; // Required for List<string>
 
 namespace ConsoleCalculator
 {
@@ -6,8 +7,9 @@ namespace ConsoleCalculator
     {
         static void Main(string[] args)
         {
-
             int calculationCount = 0; //calc counter
+            List<string> history = new List<string>(); //history list
+
             //Menu
             Console.WriteLine("================================");
             Console.WriteLine(" C# CONSOLE CALCULATOR");
@@ -22,7 +24,8 @@ namespace ConsoleCalculator
                 Console.WriteLine("6. Power");
                 Console.WriteLine("7. Square Root");
                 Console.WriteLine("8. Percentage");
-                Console.WriteLine("9. Exit");
+                Console.WriteLine("9. View History");
+                Console.WriteLine("10. Exit");
                 Console.Write("Select an option: ");
                 string choice = Console.ReadLine() ?? "";
 
@@ -39,25 +42,33 @@ namespace ConsoleCalculator
                         Console.WriteLine("Invalid number. Try again.");
                     }
 
-                    while (true)
+                    //skip if sqrt
+                    if (choice != "7")
                     {
-                        Console.Write("Enter second number: ");
-                        if (double.TryParse(Console.ReadLine(), out num2)) break;
-                        Console.WriteLine("Invalid number. Try again.");
+                        while (true)
+                        {
+                            Console.Write("Enter second number: ");
+                            if (double.TryParse(Console.ReadLine(), out num2)) break;
+                            Console.WriteLine("Invalid number. Try again.");
+                        }
                     }
 
                     Console.WriteLine("================================");
+
+                    // Variable to hold the final equation string
+                    string result = "";
+
                     //math function
                     switch (choice)
                     {
                         case "1":
-                            Console.WriteLine($"{num1} + {num2} = {num1 + num2}");
+                            result = $"{num1} + {num2} = {num1 + num2}";
                             break;
                         case "2":
-                            Console.WriteLine($"{num1} - {num2} = {num1 - num2}");
+                            result = $"{num1} - {num2} = {num1 - num2}";
                             break;
                         case "3":
-                            Console.WriteLine($"{num1} * {num2} = {num1 * num2}");
+                            result = $"{num1} * {num2} = {num1 * num2}";
                             break;
                         case "4":
                             if (num2 == 0)
@@ -66,7 +77,7 @@ namespace ConsoleCalculator
                             }
                             else
                             {
-                                Console.WriteLine($"{num1} / {num2} = {num1 / num2}");
+                                result = $"{num1} / {num2} = {num1 / num2}";
                             }
                             break;
                         case "5":
@@ -76,24 +87,46 @@ namespace ConsoleCalculator
                             }
                             else
                             {
-                                Console.WriteLine($"{num1} % {num2} = {num1 % num2}");
+                                result = $"{num1} % {num2} = {num1 % num2}";
                             }
                             break;
                         case "6":
-                            Console.WriteLine($"{num1} ^ {num2} = {Math.Pow(num1, num2)}");
+                            result = $"{num1} ^ {num2} = {Math.Pow(num1, num2)}";
                             break;
                         case "7":
-                            Console.WriteLine($"√{num1} = {Math.Sqrt(num1)}");
+                            result = $"√{num1} = {Math.Sqrt(num1)}";
                             break;
-                        case "8": 
-                            Console.WriteLine($"{num1}% of {num2} = {(num1 / 100) * num2}"); 
+                        case "8":
+                            result = $"{num1}% of {num2} = {(num1 / 100) * num2}";
                             break;
                     }
-                    calculationCount++;
+
+                    //if successful put in history
+                    if (result != "")
+                    {
+                        Console.WriteLine(result);
+                        history.Add(result);
+                        calculationCount++;
+                    }
                 }
-                
+                else if (choice == "9") //history
+                {
+                    Console.WriteLine("\n--- Calculation History ---");
+
+                    if (history.Count == 0)
+                    {
+                        Console.WriteLine("No calculations in history yet.");
+                    }
+                    else
+                    {
+                        foreach (string calculation in history)
+                        {
+                            Console.WriteLine(calculation);
+                        }
+                    }
+                }
                 //exit
-                else if (choice == "9")
+                else if (choice == "10")
                 {
                     Console.WriteLine($"You have completed {calculationCount} calculations!");
                     Console.WriteLine("Exiting calculator...");
@@ -102,7 +135,7 @@ namespace ConsoleCalculator
                 //invalid entry handling
                 else
                 {
-                    Console.WriteLine("Invalid selection. Please choose a valid option (1-6).");
+                    Console.WriteLine("Invalid selection. Please choose a valid option (1-10).");
                 }
             }
         }
