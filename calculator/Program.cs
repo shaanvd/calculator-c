@@ -36,11 +36,14 @@ namespace ConsoleCalculator
                         Console.WriteLine("Invalid number. Try again.");
                     }
 
-                    while (true)
+                    if (choice != "7")
                     {
-                        Console.Write("Enter second number: ");
-                        if (double.TryParse(Console.ReadLine(), out num2)) break;
-                        Console.WriteLine("Invalid number. Try again.");
+                        while (true)
+                        {
+                            Console.Write("Enter second number: ");
+                            if (double.TryParse(Console.ReadLine(), out num2)) break;
+                            Console.WriteLine("Invalid number. Try again.");
+                        }
                     }
 
                     Console.WriteLine("================================");
