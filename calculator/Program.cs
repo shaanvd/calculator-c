@@ -1,54 +1,75 @@
 ﻿using System;
 
-namespace calculator
+namespace ConsoleCalculator
 {
     class Program
     {
         static void Main(string[] args)
         {
+            //Menu
             Console.WriteLine("================================");
             Console.WriteLine(" C# CONSOLE CALCULATOR");
             Console.WriteLine("================================");
-            Console.WriteLine("");
+
             Console.WriteLine("1. Addition");
             Console.WriteLine("2. Subtraction");
             Console.WriteLine("3. Multiplication");
             Console.WriteLine("4. Division");
             Console.WriteLine("5. Modulus");
             Console.WriteLine("6. Exit");
-            Console.WriteLine("");
-            Console.Write("Select an option: ");
 
+            Console.Write("Select an option: ");
             string choice = Console.ReadLine() ?? "";
 
-            if (choice != "1" && choice != "2" && choice != "3" && choice != "4" && choice != "5" && choice != "6")
-            {
-                Console.WriteLine("Invalid selection. Please choose a valid option (1-6).");
-            }
-            else if (choice == "6")
-            {
-                Console.WriteLine("Exiting calculator...");
-            }
-            else
+            //choice validation
+            if (choice == "1" || choice == "2" || choice == "3" || choice == "4" || choice == "5")
             {
                 double num1;
                 double num2;
 
-                Console.Write("Enter first number: ");
-                while (!double.TryParse(Console.ReadLine(), out num1))
+                while (true)
                 {
-                    Console.WriteLine("Invalid input. Please enter a valid number.");
                     Console.Write("Enter first number: ");
+                    if (double.TryParse(Console.ReadLine(), out num1)) break;
+                    Console.WriteLine("Invalid number. Try again.");
                 }
-                Console.Write("Enter second number: ");
-                while (!double.TryParse(Console.ReadLine(), out num2))
-                {
-                    Console.WriteLine("Invalid input. Please enter a valid number.");
-                    Console.Write("Enter second number: ");
-                }
-                Console.WriteLine($"Numbers accepted: {num1} and {num2}");
-            }
 
+                while (true)
+                {
+                    Console.Write("Enter second number: ");
+                    if (double.TryParse(Console.ReadLine(), out num2)) break;
+                    Console.WriteLine("Invalid number. Try again.");
+                }
+                //math function
+                switch (choice)
+                {
+                    case "1":
+                        Console.WriteLine($"{num1} + {num2} = {num1 + num2}");
+                        break;
+                    case "2":
+                        Console.WriteLine($"{num1} - {num2} = {num1 - num2}");
+                        break;
+                    case "3":
+                        Console.WriteLine($"{num1} * {num2} = {num1 * num2}");
+                        break;
+                    case "4":
+                        Console.WriteLine($"{num1} / {num2} = {num1 / num2}");
+                        break;
+                    case "5":
+                        Console.WriteLine($"{num1} % {num2} = {num1 % num2}");
+                        break;
+                }
+            }
+            //exit
+            else if (choice == "6")
+            {
+                Console.WriteLine("Exiting calculator...");       
+            }
+            //invalid entry handling
+            else
+            {
+                Console.WriteLine("Invalid selection. Please choose a valid option (1-6).");
+            }
         }
     }
 }
