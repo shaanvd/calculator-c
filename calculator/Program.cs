@@ -6,6 +6,8 @@ namespace ConsoleCalculator
     {
         static void Main(string[] args)
         {
+
+            int calculationCount = 0; //calc counter
             //Menu
             Console.WriteLine("================================");
             Console.WriteLine(" C# CONSOLE CALCULATOR");
@@ -87,12 +89,13 @@ namespace ConsoleCalculator
                             Console.WriteLine($"{num1}% of {num2} = {(num1 / 100) * num2}"); 
                             break;
                     }
-
+                    calculationCount++;
                 }
                 
                 //exit
-                else if (choice == "8")
+                else if (choice == "9")
                 {
+                    Console.WriteLine($"You have completed {calculationCount} calculations!");
                     Console.WriteLine("Exiting calculator...");
                     return;
                 }
