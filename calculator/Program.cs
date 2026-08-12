@@ -11,24 +11,23 @@ namespace ConsoleCalculator
             Console.WriteLine(" C# CONSOLE CALCULATOR");
             while (true)
             {
-                
                 Console.WriteLine("================================");
-
                 Console.WriteLine("1. Addition");
                 Console.WriteLine("2. Subtraction");
                 Console.WriteLine("3. Multiplication");
                 Console.WriteLine("4. Division");
                 Console.WriteLine("5. Modulus");
-                Console.WriteLine("6. Exit");
-
+                Console.WriteLine("6. Power");
+                Console.WriteLine("7. Square Root");
+                Console.WriteLine("8. Exit");
                 Console.Write("Select an option: ");
                 string choice = Console.ReadLine() ?? "";
 
                 //choice validation
-                if (choice == "1" || choice == "2" || choice == "3" || choice == "4" || choice == "5")
+                if (choice == "1" || choice == "2" || choice == "3" || choice == "4" || choice == "5" || choice == "6" || choice == "7")
                 {
                     double num1;
-                    double num2;
+                    double num2 = 0; //0 for sqrt
 
                     while (true)
                     {
@@ -77,10 +76,17 @@ namespace ConsoleCalculator
                                 Console.WriteLine($"{num1} % {num2} = {num1 % num2}");
                             }
                             break;
+                        case "6":
+                            Console.WriteLine($"{num1} ^ {num2} = {Math.Pow(num1, num2)}");
+                            break;
+                        case "7":
+                            Console.WriteLine($"√{num1} = {Math.Sqrt(num1)}");
+                            break;
+
                     }
                 }
                 //exit
-                else if (choice == "6")
+                else if (choice == "8")
                 {
                     Console.WriteLine("Exiting calculator...");
                     return;
