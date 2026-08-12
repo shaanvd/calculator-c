@@ -19,12 +19,13 @@ namespace ConsoleCalculator
                 Console.WriteLine("5. Modulus");
                 Console.WriteLine("6. Power");
                 Console.WriteLine("7. Square Root");
-                Console.WriteLine("8. Exit");
+                Console.WriteLine("8. Percentage");
+                Console.WriteLine("9. Exit");
                 Console.Write("Select an option: ");
                 string choice = Console.ReadLine() ?? "";
 
                 //choice validation
-                if (choice == "1" || choice == "2" || choice == "3" || choice == "4" || choice == "5" || choice == "6" || choice == "7")
+                if (choice == "1" || choice == "2" || choice == "3" || choice == "4" || choice == "5" || choice == "6" || choice == "7" || choice == "8")
                 {
                     double num1;
                     double num2 = 0; //0 for sqrt
@@ -82,9 +83,13 @@ namespace ConsoleCalculator
                         case "7":
                             Console.WriteLine($"√{num1} = {Math.Sqrt(num1)}");
                             break;
-
+                        case "8": 
+                            Console.WriteLine($"{num1}% of {num2} = {(num1 / 100) * num2}"); 
+                            break;
                     }
+
                 }
+                
                 //exit
                 else if (choice == "8")
                 {
